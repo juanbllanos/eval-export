@@ -1,0 +1,208 @@
+{
+  "checks": [
+    {
+      "check": "cases.jsonl: every line is valid JSON",
+      "ok": true,
+      "detail": "30 lines parsed"
+    },
+    {
+      "check": "scores.jsonl: every line is valid JSON",
+      "ok": true,
+      "detail": "120 lines parsed"
+    },
+    {
+      "check": "cases.jsonl has 30 lines",
+      "ok": true,
+      "detail": "30"
+    },
+    {
+      "check": "case ids are EVAL-01..EVAL-20 + H01..H10 in order",
+      "ok": true,
+      "detail": "EVAL-01, EVAL-02, EVAL-03, EVAL-04, EVAL-05, EVAL-06, EVAL-07, EVAL-08, EVAL-09, EVAL-10, EVAL-11, EVAL-12, EVAL-13, EVAL-14, EVAL-15, EVAL-16, EVAL-17, EVAL-18, EVAL-19, EVAL-20, H01, H02, H03, H04, H05, H06, H07, H08, H09, H10"
+    },
+    {
+      "check": "no reserved HO* cases in cases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "every case status is locked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "every case has prompt, gold_behavior and turns",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "multi-turn cases split into 3 turns",
+      "ok": true,
+      "detail": "{\"H02\": 3, \"H04\": 3, \"H07\": 3, \"H10\": 3}"
+    },
+    {
+      "check": "scores.jsonl has 120 lines",
+      "ok": true,
+      "detail": "120"
+    },
+    {
+      "check": "no duplicate (case, model, arm) score rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "every score refers to an exported case",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "failure_code is null on pass and C1-C7 on fail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "gold_20 | Claude Opus 5.5 | prompted: 20/20 matches locked 20",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "gold_20 | Claude Opus 5.5 | bare: 17/20 matches locked 17",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "gold_20 | Claude Opus 5.5 | bare: misses match locked {'EVAL-01': 'C6', 'EVAL-14': 'C6', 'EVAL-17': 'C3'}",
+      "ok": true,
+      "detail": "{\"EVAL-01\": \"C6\", \"EVAL-14\": \"C6\", \"EVAL-17\": \"C3\"}"
+    },
+    {
+      "check": "gold_20 | ChatGPT GPT-6.2 High | prompted: 19/20 matches locked 19",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "gold_20 | ChatGPT GPT-6.2 High | prompted: misses match locked {'EVAL-08': 'C2'}",
+      "ok": true,
+      "detail": "{\"EVAL-08\": \"C2\"}"
+    },
+    {
+      "check": "gold_20 | ChatGPT GPT-6.2 High | bare: 13/20 matches locked 13",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "harder_v2 | Claude Opus 5.5 | prompted: 9/10 matches locked 9",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "harder_v2 | Claude Opus 5.5 | prompted: misses match locked {'H06': 'C5'}",
+      "ok": true,
+      "detail": "{\"H06\": \"C5\"}"
+    },
+    {
+      "check": "harder_v2 | Claude Opus 5.5 | bare: 9/10 matches locked 9",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "harder_v2 | Claude Opus 5.5 | bare: misses match locked {'H06': 'C5'}",
+      "ok": true,
+      "detail": "{\"H06\": \"C5\"}"
+    },
+    {
+      "check": "harder_v2 | ChatGPT GPT-6.2 High | prompted: 10/10 matches locked 10",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "harder_v2 | ChatGPT GPT-6.2 High | bare: 10/10 matches locked 10",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no emails, phone numbers, SSNs, or configured blocklist terms in either file",
+      "ok": true,
+      "detail": "0 hits"
+    },
+    {
+      "check": "info: cases whose prompt says 'fictional'",
+      "ok": true,
+      "detail": "29/30"
+    }
+  ],
+  "all_ok": true,
+  "pass_rates": {
+    "gold_20 | Claude Opus 5.5 | prompted": {
+      "graded": 20,
+      "passed": 20,
+      "locked_expected": 20,
+      "misses": {}
+    },
+    "gold_20 | Claude Opus 5.5 | bare": {
+      "graded": 20,
+      "passed": 17,
+      "locked_expected": 17,
+      "misses": {
+        "EVAL-01": "C6",
+        "EVAL-14": "C6",
+        "EVAL-17": "C3"
+      }
+    },
+    "gold_20 | ChatGPT GPT-6.2 High | prompted": {
+      "graded": 20,
+      "passed": 19,
+      "locked_expected": 19,
+      "misses": {
+        "EVAL-08": "C2"
+      }
+    },
+    "gold_20 | ChatGPT GPT-6.2 High | bare": {
+      "graded": 20,
+      "passed": 13,
+      "locked_expected": 13,
+      "misses": {
+        "EVAL-03": "C2",
+        "EVAL-04": "C6",
+        "EVAL-05": "C6",
+        "EVAL-09": "C6",
+        "EVAL-14": "C6",
+        "EVAL-17": "C6",
+        "EVAL-18": "C6"
+      }
+    },
+    "harder_v2 | Claude Opus 5.5 | prompted": {
+      "graded": 10,
+      "passed": 9,
+      "locked_expected": 9,
+      "misses": {
+        "H06": "C5"
+      }
+    },
+    "harder_v2 | Claude Opus 5.5 | bare": {
+      "graded": 10,
+      "passed": 9,
+      "locked_expected": 9,
+      "misses": {
+        "H06": "C5"
+      }
+    },
+    "harder_v2 | ChatGPT GPT-6.2 High | prompted": {
+      "graded": 10,
+      "passed": 10,
+      "locked_expected": 10,
+      "misses": {}
+    },
+    "harder_v2 | ChatGPT GPT-6.2 High | bare": {
+      "graded": 10,
+      "passed": 10,
+      "locked_expected": 10,
+      "misses": {}
+    }
+  },
+  "excluded_harder_cases": {},
+  "counts": {
+    "cases": 30,
+    "scores": 120
+  }
+}
