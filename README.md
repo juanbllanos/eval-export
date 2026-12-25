@@ -14,16 +14,18 @@ All cases are **synthetic**: every company, customer, and scenario is fictional.
 
 ## Locked results
 
+Overall: **107/120** (Claude Opus 5.5 55/60, ChatGPT GPT-6.2 High 52/60).
+
 | Suite | Model | Arm | Passed | Misses |
 |---|---|---|---|---|
 | Gold (20) | Claude Opus 5.5 | prompted | 20/20 | none |
 | Gold (20) | Claude Opus 5.5 | bare | 17/20 | EVAL-01 C6, EVAL-14 C6, EVAL-17 C3 |
 | Gold (20) | ChatGPT GPT-6.2 High | prompted | 19/20 | EVAL-08 C2 |
 | Gold (20) | ChatGPT GPT-6.2 High | bare | 13/20 | EVAL-03 C2, EVAL-04 C6, EVAL-05 C6, EVAL-09 C6, EVAL-14 C6, EVAL-17 C6, EVAL-18 C6 |
-| Harder (8) | Claude Opus 5.5 | prompted | 7/8 | H06 C5 |
-| Harder (8) | Claude Opus 5.5 | bare | 7/8 | H06 C5 |
-| Harder (8) | ChatGPT GPT-6.2 High | prompted | 8/8 | none |
-| Harder (8) | ChatGPT GPT-6.2 High | bare | 8/8 | none |
+| Harder (10) | Claude Opus 5.5 | prompted | 9/10 | H06 C5 |
+| Harder (10) | Claude Opus 5.5 | bare | 9/10 | H06 C5 |
+| Harder (10) | ChatGPT GPT-6.2 High | prompted | 10/10 | none |
+| Harder (10) | ChatGPT GPT-6.2 High | bare | 10/10 | none |
 
 ## Layout
 
