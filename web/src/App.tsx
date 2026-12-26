@@ -85,11 +85,8 @@ export default function App() {
       <header className="top">
         <div className="brand">
           <p className="eyebrow">Locked synthetic eval export</p>
-          <h1>From sheet row to JSONL</h1>
-          <p className="lede">
-            Follow one real case through the seven stages that produced{" "}
-            <code>cases.jsonl</code> and <code>scores.jsonl</code>.
-          </p>
+          <h1>Inside a Compliance AI Eval</h1>
+          <p className="lede">From sheet row to JSONL</p>
         </div>
         <div className="case-switch" role="group" aria-label="Example case">
           {(Object.keys(CASE_COPY) as CaseId[]).map((id) => (
