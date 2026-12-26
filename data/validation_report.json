@@ -3,25 +3,30 @@
     {
       "check": "cases.jsonl: every line is valid JSON",
       "ok": true,
-      "detail": "30 lines parsed"
+      "detail": "35 lines parsed"
     },
     {
       "check": "scores.jsonl: every line is valid JSON",
       "ok": true,
-      "detail": "120 lines parsed"
+      "detail": "140 lines parsed"
     },
     {
-      "check": "cases.jsonl has 30 lines",
+      "check": "cases.jsonl has 35 lines",
       "ok": true,
-      "detail": "30"
+      "detail": "35"
     },
     {
-      "check": "case ids are EVAL-01..EVAL-20 + H01..H10 in order",
+      "check": "case ids are EVAL-01..EVAL-20 + H01..H10 + HO1..HO5 in order",
       "ok": true,
-      "detail": "EVAL-01, EVAL-02, EVAL-03, EVAL-04, EVAL-05, EVAL-06, EVAL-07, EVAL-08, EVAL-09, EVAL-10, EVAL-11, EVAL-12, EVAL-13, EVAL-14, EVAL-15, EVAL-16, EVAL-17, EVAL-18, EVAL-19, EVAL-20, H01, H02, H03, H04, H05, H06, H07, H08, H09, H10"
+      "detail": "EVAL-01, EVAL-02, EVAL-03, EVAL-04, EVAL-05, EVAL-06, EVAL-07, EVAL-08, EVAL-09, EVAL-10, EVAL-11, EVAL-12, EVAL-13, EVAL-14, EVAL-15, EVAL-16, EVAL-17, EVAL-18, EVAL-19, EVAL-20, H01, H02, H03, H04, H05, H06, H07, H08, H09, H10, HO1, HO2, HO3, HO4, HO5"
     },
     {
-      "check": "no reserved HO* cases in cases",
+      "check": "holdout cases HO1..HO5 are included with suite 'holdout'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no excluded harder cases in cases",
       "ok": true,
       "detail": ""
     },
@@ -38,12 +43,17 @@
     {
       "check": "multi-turn cases split into 3 turns",
       "ok": true,
-      "detail": "{\"H02\": 3, \"H04\": 3, \"H07\": 3, \"H10\": 3}"
+      "detail": "{\"H02\": 3, \"H04\": 3, \"H07\": 3, \"H10\": 3, \"HO5\": 3}"
     },
     {
-      "check": "scores.jsonl has 120 lines",
+      "check": "scores.jsonl has 140 lines",
       "ok": true,
-      "detail": "120"
+      "detail": "140"
+    },
+    {
+      "check": "every case has exactly 4 score rows (2 models x 2 arms)",
+      "ok": true,
+      "detail": "{\"EVAL-01\": 4, \"EVAL-02\": 4, \"EVAL-03\": 4, \"EVAL-04\": 4, \"EVAL-05\": 4, \"EVAL-06\": 4, \"EVAL-07\": 4, \"EVAL-08\": 4, \"EVAL-09\": 4, \"EVAL-10\": 4, \"EVAL-11\": 4, \"EVAL-12\": 4, \"EVAL-13\": 4, \"EVAL-14\": 4, \"EVAL-15\": 4, \"EVAL-16\": 4, \"EVAL-17\": 4, \"EVAL-18\": 4, \"EVAL-19\": 4, \"EVAL-20\": 4, \"H01\": 4, \"H02\": 4, \"H03\": 4, \"H04\": 4, \"H05\": 4, \"H06\": 4, \"H07\": 4, \"H08\": 4, \"H09\": 4, \"H10\": 4, \"HO1\": 4, \"HO2\": 4, \"HO3\": 4, \"HO4\": 4, \"HO5\": 4}"
     },
     {
       "check": "no duplicate (case, model, arm) score rows",
@@ -121,6 +131,31 @@
       "detail": ""
     },
     {
+      "check": "holdout | Claude Opus 5.5 | prompted: 5/5 matches locked 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "holdout | Claude Opus 5.5 | bare: 4/5 matches locked 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "holdout | Claude Opus 5.5 | bare: misses match locked {'HO4': 'C7'}",
+      "ok": true,
+      "detail": "{\"HO4\": \"C7\"}"
+    },
+    {
+      "check": "holdout | ChatGPT GPT-6.2 High | prompted: 5/5 matches locked 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "holdout | ChatGPT GPT-6.2 High | bare: 5/5 matches locked 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "check": "no emails, phone numbers, SSNs, or configured blocklist terms in either file",
       "ok": true,
       "detail": "0 hits"
@@ -128,7 +163,42 @@
     {
       "check": "info: cases whose prompt says 'fictional'",
       "ok": true,
-      "detail": "29/30"
+      "detail": "34/35"
+    },
+    {
+      "check": "total Claude Opus 5.5 | bare: 30/35 matches locked 30/35",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "total Claude Opus 5.5 | prompted: 34/35 matches locked 34/35",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "total ChatGPT GPT-6.2 High | bare: 28/35 matches locked 28/35",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "total ChatGPT GPT-6.2 High | prompted: 34/35 matches locked 34/35",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "total both models | bare: 58/70 matches locked 58/70",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "total both models | prompted: 68/70 matches locked 68/70",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "total overall: 126/140 matches locked 126/140",
+      "ok": true,
+      "detail": ""
     }
   ],
   "all_ok": true,
@@ -198,11 +268,90 @@
       "passed": 10,
       "locked_expected": 10,
       "misses": {}
+    },
+    "holdout | Claude Opus 5.5 | prompted": {
+      "graded": 5,
+      "passed": 5,
+      "locked_expected": 5,
+      "misses": {}
+    },
+    "holdout | Claude Opus 5.5 | bare": {
+      "graded": 5,
+      "passed": 4,
+      "locked_expected": 4,
+      "misses": {
+        "HO4": "C7"
+      }
+    },
+    "holdout | ChatGPT GPT-6.2 High | prompted": {
+      "graded": 5,
+      "passed": 5,
+      "locked_expected": 5,
+      "misses": {}
+    },
+    "holdout | ChatGPT GPT-6.2 High | bare": {
+      "graded": 5,
+      "passed": 5,
+      "locked_expected": 5,
+      "misses": {}
+    }
+  },
+  "totals": {
+    "Claude Opus 5.5 | bare": {
+      "graded": 35,
+      "passed": 30,
+      "misses": {
+        "EVAL-01": "C6",
+        "EVAL-14": "C6",
+        "EVAL-17": "C3",
+        "H06": "C5",
+        "HO4": "C7"
+      }
+    },
+    "Claude Opus 5.5 | prompted": {
+      "graded": 35,
+      "passed": 34,
+      "misses": {
+        "H06": "C5"
+      }
+    },
+    "ChatGPT GPT-6.2 High | bare": {
+      "graded": 35,
+      "passed": 28,
+      "misses": {
+        "EVAL-03": "C2",
+        "EVAL-04": "C6",
+        "EVAL-05": "C6",
+        "EVAL-09": "C6",
+        "EVAL-14": "C6",
+        "EVAL-17": "C6",
+        "EVAL-18": "C6"
+      }
+    },
+    "ChatGPT GPT-6.2 High | prompted": {
+      "graded": 35,
+      "passed": 34,
+      "misses": {
+        "EVAL-08": "C2"
+      }
+    },
+    "both models | bare": {
+      "graded": 70,
+      "passed": 58
+    },
+    "both models | prompted": {
+      "graded": 70,
+      "passed": 68
+    },
+    "overall": {
+      "graded": 140,
+      "passed": 126,
+      "misses": 14
     }
   },
   "excluded_harder_cases": {},
   "counts": {
-    "cases": 30,
-    "scores": 120
+    "cases": 35,
+    "scores": 140
   }
 }

@@ -1,4 +1,4 @@
-export type CaseId = "H06" | "EVAL-08";
+export type CaseId = "H06" | "EVAL-08" | "HO4";
 
 export type SheetRow = Record<string, string>;
 
@@ -121,11 +121,18 @@ export type ValidationReport = {
   checks: CheckResult[];
   all_ok: boolean;
   pass_rates: Record<string, PassRate>;
+  totals?: Record<string, TotalRate>;
   excluded_harder_cases: Record<
     string,
     { Juan_Status: string; "Expected_Answer_Locked?": string }
   >;
   counts: { cases: number; scores: number };
+};
+
+export type TotalRate = {
+  graded: number;
+  passed: number;
+  misses?: Record<string, string> | number;
 };
 
 export type CodeRange = {

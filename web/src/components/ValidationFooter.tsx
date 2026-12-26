@@ -70,9 +70,39 @@ export function ValidationFooter({ report, receipt }: ValidationFooterProps) {
               ))}
             </tbody>
           </table>
+          {report.totals ? (
+            <table>
+              <thead>
+                <tr>
+                  <th>Total across splits</th>
+                  <th>Passed</th>
+                  <th>Misses</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(report.totals).map(([name, total]) => (
+                  <tr key={name}>
+                    <td>{name}</td>
+                    <td>
+                      {total.passed}/{total.graded}
+                    </td>
+                    <td>
+                      {typeof total.misses === "number"
+                        ? total.misses + " misses"
+                        : !total.misses || Object.keys(total.misses).length === 0
+                          ? "none"
+                          : Object.entries(total.misses)
+                              .map(([id, code]) => id + " " + code)
+                              .join(", ")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : null}
           <p className="footer-note">
             {Object.keys(report.excluded_harder_cases).length === 0
-              ? "Harder cases not included in this export: none. All harder cases are included."
+              ? "Harder cases not included in this export: none. All harder cases and all holdout cases (HO1–HO5) are included."
               : `Harder cases not included in this export: ${Object.entries(
                   report.excluded_harder_cases,
                 )
